@@ -1,0 +1,64 @@
+---
+---
+
+<footer class="mt-10 w-full border-t border-emerald-100/80 bg-white/90 shadow-sm backdrop-blur-sm dark:border-emerald-900/30 dark:bg-[#0a120d]/90">
+
+  <div class="flex w-full items-center justify-between overflow-hidden border-t border-emerald-px-4 py-3 text-xs text-emerald-800 dark:text-emerald-300">
+    <div class="flex items-center justify-center">
+        <img            
+            alt="Peeking Bear" class="w-15 md:w-15 opacity-40 grayscale sepia brightness-95" 
+            src="/src/assets/images/Logo.png"
+        />
+    </div>    
+    <div class="relative mx-4 w-full flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]">
+      <div class="animate-marquee flex w-max gap-4 whitespace-nowrap hover:[animation-play-state:paused]">
+        <div class="flex items-center gap-4">
+          <span>Oso de Anteojos</span> <span class="text-emerald-300">◇</span>
+          <span>diseño con calma, código con intención</span> <span class="text-emerald-300">◇</span>
+          <span>hecho con Astro &amp; cariño</span> <span class="text-emerald-300">◇</span>
+          <span>
+            <a href="mailto:cristian@example.com" class="hover:text-emerald-600 transition-colors dark:hover:text-emerald-400">cristian@example.com</a>
+          </span> <span class="text-emerald-300">◇</span>
+        </div>
+        <div class="flex items-center gap-4" aria-hidden="true">
+          <span>Oso de Anteojos</span> <span class="text-emerald-300">◇</span>
+          <span>diseño con calma, código con intención</span> <span class="text-emerald-300">◇</span>
+          <span>hecho con Astro &amp; cariño</span> <span class="text-emerald-300">◇</span>
+          <span>
+            <a href="mailto:cristian@example.com" class="hover:text-emerald-600 transition-colors dark:hover:text-emerald-400">cristian@example.com</a>
+          </span> <span class="text-emerald-300">◇</span>
+        </div>
+      </div>
+    </div>    
+    <span class="z-10 shrink-0 bg-[#f8ebd0]/60 pl-4 font-mono text-emerald-700 dark:bg-[#0a120d]/60 dark:text-emerald-400" id="clock" title="Hora actual en Colombia">--:--:--</span>
+  </div>
+</footer>
+
+<style>
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
+</style>
+
+<script>
+    
+const clockElement = document.getElementById('clock');
+if (clockElement) {
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Bogota",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    const updateClock = () => {
+      clockElement.textContent = formatter.format(new Date());
+    };
+    updateClock();
+    setInterval(updateClock, 1000);
+}
+</script>

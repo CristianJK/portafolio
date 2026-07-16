@@ -1,1 +1,142 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  ::selection {
+    background-color: rgba(51, 112, 67, 0.15);
+    color: #1a4d2e;
+  }
+
+  .dark ::selection {
+    background-color: rgba(167, 243, 208, 0.2);
+    color: #d4e8d9;
+  }
+}
+
+@layer components {
+  .prose h1,
+  .prose h2,
+  .prose h3 {
+    color: #064e3b;
+    font-weight: 700;
+  }
+
+  .dark .prose h1,
+  .dark .prose h2,
+  .dark .prose h3 {
+    color: #a7f3d0;
+  }
+
+  .prose h1 { font-size: 2rem; margin-top: 2rem; margin-bottom: 1rem; }
+  .prose h2 { font-size: 1.5rem; margin-top: 1.75rem; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(51,112,67,0.1); padding-bottom: 0.5rem; }
+  .dark .prose h2 { border-bottom-color: rgba(167,243,208,0.15); }
+  .prose h3 { font-size: 1.25rem; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+
+  .prose p {
+    color: rgba(51,112,67,0.8);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+  }
+
+  .dark .prose p {
+    color: rgba(212,232,217,0.8);
+  }
+
+  .prose ul, .prose ol {
+    color: rgba(51,112,67,0.8);
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .dark .prose ul, .dark .prose ol {
+    color: rgba(212,232,217,0.8);
+  }
+
+  .prose li {
+    margin-bottom: 0.375rem;
+    line-height: 1.7;
+  }
+
+  .prose strong {
+    color: #064e3b;
+    font-weight: 600;
+  }
+
+  .dark .prose strong {
+    color: #a7f3d0;
+  }
+
+  .prose a {
+    color: #337043;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+  }
+
+  .dark .prose a {
+    color: #6ee7b7;
+  }
+
+  .prose a:hover {
+    color: #1a4d2e;
+  }
+
+  .dark .prose a:hover {
+    color: #a7f3d0;
+  }
+
+  .prose code {
+    background-color: rgba(51,112,67,0.06);
+    border: 1px solid rgba(51,112,67,0.1);
+    border-radius: 0.5rem;
+    padding: 0.15rem 0.4rem;
+    font-size: 0.875rem;
+    color: #1a4d2e;
+  }
+
+  .dark .prose code {
+    background-color: rgba(167,243,208,0.08);
+    border-color: rgba(167,243,208,0.12);
+    color: #a7f3d0;
+  }
+
+  .prose pre {
+    background-color: rgba(51,112,67,0.04);
+    border: 1px solid rgba(51,112,67,0.1);
+    border-radius: 1rem;
+    padding: 1rem;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+  }
+
+  .dark .prose pre {
+    background-color: rgba(167,243,208,0.05);
+    border-color: rgba(167,243,208,0.1);
+  }
+
+  .prose pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.8125rem;
+  }
+
+  .prose blockquote {
+    border-left: 3px solid rgba(51,112,67,0.3);
+    padding-left: 1rem;
+    color: rgba(51,112,67,0.7);
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  .dark .prose blockquote {
+    border-left-color: rgba(167,243,208,0.3);
+    color: rgba(212,232,217,0.7);
+  }
+}
